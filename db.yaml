@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mystatefulset
+  namespace: tier-app
+spec:
+  selector:
+    matchLabels:
+      app: app-statefulset
+  serviceName: app-state
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: app-statefulset
+    spec:
+      containers:
+        - name: app-statefulset
+          image: registry.k8s.io/nginx:latest
+          ports:
+            - containerPort: 80
+          envFrom:
+            - secretRef:
+                name: backend-secret
+          volumeMounts:
+            - name: webmount
+              mountPath: /usr/share/nginx/html
+  volumeClaimTemplates:
+    - metadata:
+        name: webmount
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-svc
+  namespace: tier-app
+spec:
+  selector:
+    app: app-statefulset
+  ports:
+    - port: 80
+      targetPort: 80
