@@ -1,6 +1,6 @@
 # Three-Tier App on Kubernetes with Argo CD
 
-Deploys a three-tier application on a local k3d cluster and keeps it in sync with this GitHub repository using Argo CD (GitOps).
+Deploys a three-tier application on a local k3d cluster and keeps it in sync with this GitHub repository using Argo CD (GitOps) tools .
 
 ## Architecture
 
